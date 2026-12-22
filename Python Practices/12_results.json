@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "question": "What election timeout range does the Raft paper recommend? Answer in one sentence.",
+    "expected": "150-300 ms",
+    "model_answer": "The Raft paper recommends using a conservative election timeout such as 150\u2013300ms.",
+    "seconds": 8.82,
+    "input_tokens": 22788,
+    "total_tokens": 22810
+  },
+  {
+    "id": 2,
+    "question": "In the Raft paper, what three states can a server be in? Answer in one sentence.",
+    "expected": "Leader, follower, or candidate",
+    "model_answer": "At any given time, each server in Raft is in one of three states: leader, follower, or candidate.",
+    "seconds": 4.75,
+    "input_tokens": 22792,
+    "total_tokens": 22816
+  },
+  {
+    "id": 3,
+    "question": "In the Raft paper's experiments, how long did it take on average to elect a leader with an election timeout of 12-24 ms? Answer in one sentence.",
+    "expected": "35 ms on average",
+    "model_answer": "With an election timeout of 12\u201324 ms, it took only 35 ms on average to elect a leader.",
+    "seconds": 3.95,
+    "input_tokens": 22810,
+    "total_tokens": 22837
+  },
+  {
+    "id": 4,
+    "question": "Why did the Raft authors drop their initial ranking system for leader election? Answer in one sentence.",
+    "expected": "It created subtle availability issues, and each fix exposed new corner cases, so they found randomized retry more obvious and understandable",
+    "model_answer": "Based on the document, the authors dropped their initial ranking system because they found that it created subtle issues around availability and new corner cases appeared despite multiple adjustments to the algorithm.",
+    "seconds": 9.46,
+    "input_tokens": 22792,
+    "total_tokens": 22826
+  },
+  {
+    "id": 5,
+    "question": "In Raft, how many votes does a candidate need to win an election, and what must be true of its log for a voter to grant its vote? Answer in one sentence.",
+    "expected": "A majority of the full cluster, and a log at least as up-to-date as the voter's",
+    "model_answer": "To win an election, a candidate needs votes from a majority of the servers in the full cluster, and for a voter to grant its vote, the candidate's log must be at least as up-to-date as the voter's log.",
+    "seconds": 7.83,
+    "input_tokens": 22809,
+    "total_tokens": 22860
+  },
+  {
+    "id": 6,
+    "question": "How many server failures can a typical five-server Raft cluster tolerate? Answer in one sentence.",
+    "expected": "Two",
+    "model_answer": "Based on the document, a typical five-server Raft cluster can tolerate the failure of any two servers.",
+    "seconds": 8.21,
+    "input_tokens": 22792,
+    "total_tokens": 22814
+  },
+  {
+    "id": 7,
+    "question": "What are the two basic types of RPCs used by the Raft consensus algorithm? Answer in one sentence.",
+    "expected": "RequestVote and AppendEntries",
+    "model_answer": "Based on the document, the two basic types of RPCs used by the Raft consensus algorithm are RequestVote RPCs and AppendEntries RPCs.",
+    "seconds": 4.02,
+    "input_tokens": 22794,
+    "total_tokens": 22824
+  },
+  {
+    "id": 8,
+    "question": "What does a Raft leader send as a heartbeat? Answer in one sentence.",
+    "expected": "AppendEntries RPCs that carry no log entries",
+    "model_answer": "A Raft leader sends AppendEntries RPCs that carry no log entries as heartbeats.",
+    "seconds": 4.92,
+    "input_tokens": 22788,
+    "total_tokens": 22806
+  },
+  {
+    "id": 9,
+    "question": "How many students took part in the Raft user study? Answer in one sentence.",
+    "expected": "43",
+    "model_answer": "A user study with 43 students at two universities shows that Raft is significantly easier to understand than Paxos.",
+    "seconds": 5.6,
+    "input_tokens": 22789,
+    "total_tokens": 22813
+  },
+  {
+    "id": 10,
+    "question": "Roughly how many lines of C++ code does the authors' Raft implementation contain? Answer in one sentence.",
+    "expected": "About 2000",
+    "model_answer": "The Raft implementation contains roughly 2000 lines of C++ code, not including tests, comments, or blank lines.",
+    "seconds": 4.3,
+    "input_tokens": 22795,
+    "total_tokens": 22822
+  },
+  {
+    "id": 11,
+    "question": "Which specification language was used to write the formal specification of Raft? Answer in one sentence.",
+    "expected": "TLA+",
+    "model_answer": "The TLA+ specification language was used to write the formal specification of Raft.",
+    "seconds": 10.95,
+    "input_tokens": 22791,
+    "total_tokens": 22808
+  },
+  {
+    "id": 12,
+    "question": "What is the name of the transitional configuration Raft uses during cluster membership changes? Answer in one sentence.",
+    "expected": "Joint consensus",
+    "model_answer": "In Raft, the transitional configuration used during cluster membership changes is called joint consensus.",
+    "seconds": 6.43,
+    "input_tokens": 22793,
+    "total_tokens": 22810
+  },
+  {
+    "id": 13,
+    "question": "What is the simplest approach to log compaction, according to the Raft paper? Answer in one sentence.",
+    "expected": "Snapshotting",
+    "model_answer": "Snapshotting is the simplest approach to compaction.",
+    "seconds": 6.81,
+    "input_tokens": 22793,
+    "total_tokens": 22802
+  },
+  {
+    "id": 14,
+    "question": "Which RPC does a Raft leader use to send snapshots to followers that are too far behind? Answer in one sentence.",
+    "expected": "InstallSnapshot",
+    "model_answer": "A Raft leader uses the InstallSnapshot RPC to send snapshots to followers that are too far behind.",
+    "seconds": 5.75,
+    "input_tokens": 22796,
+    "total_tokens": 22816
+  },
+  {
+    "id": 15,
+    "question": "What timing requirement must a system satisfy for Raft to elect and keep a steady leader? Answer in one sentence.",
+    "expected": "broadcastTime much less than electionTimeout much less than MTBF",
+    "model_answer": "Based on the document, Raft will be able to elect and maintain a steady leader as long as the system satisfies the timing requirement: `broadcastTime \u226a electionTimeout \u226a MTBF`.",
+    "seconds": 4.89,
+    "input_tokens": 22795,
+    "total_tokens": 22834
+  },
+  {
+    "id": 16,
+    "question": "How does Raft decide which of two logs is more up-to-date? Answer in one sentence.",
+    "expected": "The later last term wins; with the same last term, the longer log wins",
+    "model_answer": "Raft determines which of two logs is more up-to-date by comparing the index and term of their last entries, preferring the log with the later term, or, if the terms are the same, the longer log.",
+    "seconds": 7.6,
+    "input_tokens": 22794,
+    "total_tokens": 22840
+  },
+  {
+    "id": 17,
+    "question": "Why can't a new Raft leader commit an entry from a previous term just because it is stored on a majority of servers? Answer in one sentence.",
+    "expected": "A future leader could still overwrite it",
+    "model_answer": "A new Raft leader cannot commit an entry from a previous term solely by counting replicas because doing so can lead to a situation where an old log entry is stored on a majority of servers yet can still be overwritten by a future leader, as illustrated by scenarios where an old entry is uncommitted and a subsequent leader overwrites it.",
+    "seconds": 4.3,
+    "input_tokens": 22804,
+    "total_tokens": 22870
+  },
+  {
+    "id": 18,
+    "question": "What does a Raft leader do when a follower rejects AppendEntries because the logs are inconsistent? Answer in one sentence.",
+    "expected": "It decrements nextIndex for that follower and retries",
+    "model_answer": "The leader decrements `nextIndex` and retries the AppendEntries RPC.",
+    "seconds": 3.27,
+    "input_tokens": 22796,
+    "total_tokens": 22812
+  },
+  {
+    "id": 19,
+    "question": "Why does each Raft leader commit a no-op entry at the start of its term? Answer in one sentence.",
+    "expected": "To find out which entries are committed",
+    "model_answer": "To ensure that the leader has the latest information on which entries are committed without using the log for read-only operations.",
+    "seconds": 5.02,
+    "input_tokens": 22796,
+    "total_tokens": 22820
+  },
+  {
+    "id": 20,
+    "question": "How do Raft clients and state machines avoid executing the same command twice? Answer in one sentence.",
+    "expected": "Clients give each command a unique serial number and the state machine tracks the latest one processed",
+    "model_answer": "Clients assign unique serial numbers to every command, and the state machine tracks the latest serial number processed for each client along with its associated response, allowing it to immediately respond without re-executing if it receives an already executed command.",
+    "seconds": 4.08,
+    "input_tokens": 22792,
+    "total_tokens": 22838
+  },
+  {
+    "id": 21,
+    "question": "Why do removed servers disrupt a Raft cluster, and how does Raft prevent this? Answer in one sentence.",
+    "expected": "They time out and send RequestVote RPCs with new terms; servers ignore RequestVote within the minimum election timeout of hearing from a leader",
+    "model_answer": "Removed servers disrupt a cluster because they do not receive heartbeats, causing them to time out, start new elections, and send RequestVote RPCs with new term numbers that depose the current leader, but Raft prevents this by having servers disregard RequestVote RPCs received within the minimum election timeout of hearing from a current leader.",
+    "seconds": 8.21,
+    "input_tokens": 22795,
+    "total_tokens": 22861
+  },
+  {
+    "id": 22,
+    "question": "What two problems with Paxos does the Raft paper identify? Answer in one sentence.",
+    "expected": "It is very hard to understand and is a poor foundation for practical implementations",
+    "model_answer": "The Raft paper identifies that Paxos is exceptionally difficult to understand and does not provide a good foundation for building practical implementations.",
+    "seconds": 13.43,
+    "input_tokens": 22790,
+    "total_tokens": 22815
+  },
+  {
+    "id": 23,
+    "question": "Which two techniques did the Raft authors use to improve understandability? Answer in one sentence.",
+    "expected": "Problem decomposition and reducing the state space",
+    "model_answer": "To improve understandability, the Raft authors used the techniques of problem decomposition and state space reduction.",
+    "seconds": 4.24,
+    "input_tokens": 22791,
+    "total_tokens": 22811
+  },
+  {
+    "id": 24,
+    "question": "What were the mean Raft and Paxos quiz scores in the user study? Answer in one sentence.",
+    "expected": "Raft 25.7 and Paxos 20.8, out of 60",
+    "model_answer": "Based on the document, in the user study, the mean Raft score was 25.7 and the mean Paxos score was 20.8 (out of a possible 60 points).",
+    "seconds": 4.23,
+    "input_tokens": 22793,
+    "total_tokens": 22836
+  },
+  {
+    "id": 25,
+    "question": "How are split votes made rare in Raft elections, and what is the measured effect of adding 5 ms of randomness? Answer in one sentence.",
+    "expected": "Randomized election timeouts; 5 ms of randomness gives a median downtime of 287 ms",
+    "model_answer": "Raft uses randomized election timeouts chosen from a fixed interval to make split votes rare, and adding just 5 ms of randomness results in a median downtime of 287 ms.",
+    "seconds": 5.38,
+    "input_tokens": 22802,
+    "total_tokens": 22839
+  },
+  {
+    "id": 26,
+    "question": "How many message types does Raft have, compared with VR and ZooKeeper? Answer in one sentence.",
+    "expected": "Raft has 4; VR and ZooKeeper each have 10",
+    "model_answer": "Raft has only 4 message types, whereas both VR and ZooKeeper each define 10 different message types.",
+    "seconds": 4.98,
+    "input_tokens": 22793,
+    "total_tokens": 22817
+  },
+  {
+    "id": 27,
+    "question": "What throughput, in requests per second, did the authors' Raft implementation achieve? Answer in one sentence.",
+    "expected": "Not in the document",
+    "model_answer": "Not in the document.",
+    "seconds": 3.94,
+    "input_tokens": 22794,
+    "total_tokens": 22799
+  },
+  {
+    "id": 28,
+    "question": "How many minutes long was the Raft video lecture used in the user study? Answer in one sentence.",
+    "expected": "Not in the document",
+    "model_answer": "Not in the document.",
+    "seconds": 6.6,
+    "input_tokens": 22793,
+    "total_tokens": 22798
+  },
+  {
+    "id": 29,
+    "question": "What type of disk (SSD or hard drive) did the servers in the leader election experiments use? Answer in one sentence.",
+    "expected": "Not in the document",
+    "model_answer": "Not in the document.",
+    "seconds": 4.35,
+    "input_tokens": 22797,
+    "total_tokens": 22802
+  },
+  {
+    "id": 30,
+    "question": "What default snapshot size in megabytes does the authors' implementation use? Answer in one sentence.",
+    "expected": "Not in the document",
+    "model_answer": "Not in the document.",
+    "seconds": 7.39,
+    "input_tokens": 22791,
+    "total_tokens": 22796
+  }
+]

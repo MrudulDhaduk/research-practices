@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "question": "What is RAG? in one sentence",
+    "answer": "Retrieval augmented generation"
+  },
+  {
+    "id": 2,
+    "question": "What is JSON in one sentence",
+    "answer": "Standard format file like python dictionary"
+  },
+  {
+    "id": 3,
+    "question": "what is an LLM in one sentence",
+    "answer": "Large Language Model"
+  }
+]

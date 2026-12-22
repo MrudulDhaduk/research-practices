@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "question": "What is RAG? in one sentence",
+    "expected": "Retrieval augmented generation",
+    "model_answer": "Retrieval-Augmented Generation (RAG) is an AI technique that improves the accuracy of a large language model by first searching an external database for relevant facts and then using that information to generate a precise answer."
+  },
+  {
+    "id": 2,
+    "question": "What is JSON in one sentence",
+    "expected": "Standard format file like python dictionary",
+    "model_answer": "JSON (JavaScript Object Notation) is a lightweight, text-based data format used for storing and transporting data between a server and a web application."
+  },
+  {
+    "id": 3,
+    "question": "what is an LLM in one sentence",
+    "expected": "Large Language Model",
+    "model_answer": "An LLM (Large Language Model) is an artificial intelligence system trained on vast amounts of text to understand, summarize, generate, and converse in human-like language."
+  }
+]

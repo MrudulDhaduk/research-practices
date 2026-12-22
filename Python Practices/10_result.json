@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "question": "What election timeout range does the Raft paper recommend? Answer in one sentence.",
+    "expected": "150-300 ms",
+    "model_answer": "The Raft paper recommends using a conservative election timeout range of 150\u2013300ms."
+  },
+  {
+    "id": 2,
+    "question": "In the Raft paper, what three states can a server be in? Answer in one sentence.",
+    "expected": "Leader, follower, or candidate",
+    "model_answer": "At any given time, each server in a Raft cluster is in one of three states: leader, follower, or candidate."
+  },
+  {
+    "id": 3,
+    "question": "In the Raft paper's experiments, how long did it take on average to elect a leader with an election timeout of 12-24 ms? Answer in one sentence.",
+    "expected": "35 ms on average",
+    "model_answer": "In the Raft paper's experiments, it took only 35 ms on average to elect a leader with an election timeout of 12-24 ms."
+  },
+  {
+    "id": 4,
+    "question": "Why did the Raft authors drop their initial ranking system for leader election? Answer in one sentence.",
+    "expected": "It created subtle availability issues, and each fix exposed new corner cases, so they found randomized retry more obvious and understandable",
+    "model_answer": "Based on the document, the authors dropped their initial ranking system because it created subtle issues around availability and led to new corner cases appearing after each adjustment."
+  },
+  {
+    "id": 5,
+    "question": "In Raft, how many votes does a candidate need to win an election, and what must be true of its log for a voter to grant its vote? Answer in one sentence.",
+    "expected": "Votes from a majority of the full cluster, and its log must be at least as up-to-date as the voter's log",
+    "model_answer": "To win an election, a candidate needs votes from a majority of the servers in the full cluster, and for a voter to grant its vote, the candidate's log must be at least as up-to-date as the voter's log."
+  }
+]

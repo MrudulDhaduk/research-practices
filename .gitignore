@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+
+# The paper is not redistributed here, see the README for the link
+*.pdf
+9_raft.txt
+
+*_backup.json
