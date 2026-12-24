@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "model_answer": "The document recommends using a conservative election timeout such as 150\u2013300ms.",
+    "tries": 1,
+    "seconds": 7.54,
+    "total_tokens": 2611
+  },
+  {
+    "id": 2,
+    "model_answer": "At any given time each server is in one of three states: leader, follower, or candidate.",
+    "tries": 1,
+    "seconds": 7.95,
+    "total_tokens": 2469
+  },
+  {
+    "id": 3,
+    "model_answer": "With an election timeout of 12\u201324ms, it takes only 35ms on average to elect a leader.",
+    "tries": 1,
+    "seconds": 6.68,
+    "total_tokens": 2609
+  },
+  {
+    "id": 4,
+    "model_answer": "Not in the document.",
+    "tries": 3,
+    "seconds": 23.44,
+    "total_tokens": 4009
+  },
+  {
+    "id": 5,
+    "model_answer": "To win an election, a candidate must contact and obtain votes from a majority of the cluster, and a voter will deny its vote if its own log is more up-to-date than that of the candidate.",
+    "tries": 1,
+    "seconds": 10.2,
+    "total_tokens": 2619
+  },
+  {
+    "id": 6,
+    "model_answer": "A typical five-server Raft cluster can tolerate two failures.",
+    "tries": 1,
+    "seconds": 8.74,
+    "total_tokens": 2581
+  },
+  {
+    "id": 7,
+    "model_answer": "Based on the document, the basic consensus algorithm in Raft requires only two types of RPCs: RequestVote RPCs and AppendEntries RPCs (referred to as \"AppendEntries\" in the text).",
+    "tries": 1,
+    "seconds": 8.16,
+    "total_tokens": 2569
+  },
+  {
+    "id": 8,
+    "model_answer": "Leaders send periodic heartbeats (AppendEntries RPCs that carry no log entries) to all followers in order to maintain their authority.",
+    "tries": 1,
+    "seconds": 9.37,
+    "total_tokens": 2507
+  },
+  {
+    "id": 9,
+    "model_answer": "Based on the document, 43 participants took part in the user study.",
+    "tries": 1,
+    "seconds": 5.77,
+    "total_tokens": 2799
+  },
+  {
+    "id": 10,
+    "model_answer": "The authors' Raft implementation contains roughly 2000 lines of C++ code, not including tests, comments, or blank lines.",
+    "tries": 1,
+    "seconds": 6.31,
+    "total_tokens": 2798
+  },
+  {
+    "id": 11,
+    "model_answer": "The formal specification of Raft was written using the TLA+ specification language.",
+    "tries": 1,
+    "seconds": 7.7,
+    "total_tokens": 2525
+  },
+  {
+    "id": 12,
+    "model_answer": "In Raft, the transitional configuration used during cluster membership changes is called joint consensus.",
+    "tries": 1,
+    "seconds": 7.01,
+    "total_tokens": 2561
+  },
+  {
+    "id": 13,
+    "model_answer": "According to the document, the simplest approach to compaction is snapshotting, in which the entire current system state is written to a snapshot on stable storage and the entire log up to that point is discarded.",
+    "tries": 1,
+    "seconds": 8.43,
+    "total_tokens": 2651
+  },
+  {
+    "id": 14,
+    "model_answer": "The leader uses a new RPC called InstallSnapshot to send snapshots to followers that are too far behind.",
+    "tries": 1,
+    "seconds": 6.2,
+    "total_tokens": 2583
+  },
+  {
+    "id": 15,
+    "model_answer": "Raft will be able to elect and maintain a steady leader as long as the system satisfies the timing requirement: broadcastTime \u226a electionTimeout \u226a MTBF.",
+    "tries": 1,
+    "seconds": 10.6,
+    "total_tokens": 2521
+  },
+  {
+    "id": 16,
+    "model_answer": "Raft determines which of two logs is more up-to-date by comparing the index and term of the last entries in the logs, favoring the log with the later term, or the longer log if the last entries end with the same term.",
+    "tries": 1,
+    "seconds": 8.52,
+    "total_tokens": 2709
+  },
+  {
+    "id": 17,
+    "model_answer": "Not in the document.",
+    "tries": 3,
+    "seconds": 18.88,
+    "total_tokens": 3990
+  },
+  {
+    "id": 18,
+    "model_answer": "After a rejection, the leader decrements `nextIndex` and retries the AppendEntries RPC until it reaches a point where the leader and follower logs match.",
+    "tries": 2,
+    "seconds": 19.52,
+    "total_tokens": 3913
+  },
+  {
+    "id": 19,
+    "model_answer": "Not in the document.",
+    "tries": 3,
+    "seconds": 23.74,
+    "total_tokens": 4007
+  },
+  {
+    "id": 20,
+    "model_answer": "Clients assign unique serial numbers to every command, and the state machine tracks the latest serial number processed for each client so that if it receives a command whose serial number has already been executed, it responds immediately without re-executing it.",
+    "tries": 1,
+    "seconds": 7.66,
+    "total_tokens": 2519
+  },
+  {
+    "id": 21,
+    "model_answer": "Not in the document.",
+    "tries": 3,
+    "seconds": 27.55,
+    "total_tokens": 5373
+  },
+  {
+    "id": 22,
+    "model_answer": "Not in the document.",
+    "tries": 3,
+    "seconds": 22.48,
+    "total_tokens": 4294
+  },
+  {
+    "id": 23,
+    "model_answer": "Based on the document, the authors repeatedly used the techniques of problem decomposition and simplifying the state space.",
+    "tries": 1,
+    "seconds": 6.3,
+    "total_tokens": 2643
+  },
+  {
+    "id": 24,
+    "model_answer": "Out of a possible 60 points, the mean Raft score was 25.7 and the mean Paxos score was 20.8.",
+    "tries": 1,
+    "seconds": 6.94,
+    "total_tokens": 2841
+  },
+  {
+    "id": 25,
+    "model_answer": "Raft uses randomized election timeouts chosen from a fixed interval to ensure that split votes are rare, and adding just 5ms of randomness helps significantly, resulting in a median downtime of 287ms.",
+    "tries": 1,
+    "seconds": 8.18,
+    "total_tokens": 2581
+  },
+  {
+    "id": 26,
+    "model_answer": "Raft has only 4 message types, whereas VR and ZooKeeper each define 10 different message types.",
+    "tries": 1,
+    "seconds": 7.05,
+    "total_tokens": 2559
+  },
+  {
+    "id": 27,
+    "model_answer": "Not in the document.",
+    "tries": 3,
+    "seconds": 17.15,
+    "total_tokens": 4133
+  },
+  {
+    "id": 28,
+    "model_answer": "Not in the document.",
+    "tries": 3,
+    "seconds": 16.8,
+    "total_tokens": 4596
+  },
+  {
+    "id": 29,
+    "model_answer": "Not in the document.",
+    "tries": 3,
+    "seconds": 16.12,
+    "total_tokens": 3715
+  },
+  {
+    "id": 30,
+    "model_answer": "Not in the document.",
+    "tries": 3,
+    "seconds": 15.8,
+    "total_tokens": 3826
+  }
+]

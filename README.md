@@ -2,24 +2,30 @@
 
 This project compares ways of getting an LLM to answer questions about one research paper, [In Search of an Understandable Consensus Algorithm (Raft)](https://raft.github.io/raft.pdf).
 
-| # | Architecture | Status |
-|---|---|---|
-| 1 | Direct prompting: send the whole paper with each question | Done |
-| 2 | RAG: split the paper, search it, send only the matching pieces | Planned |
-| 3 | Agentic, first version | Planned |
-| 4 | Agentic, second version | Planned |
+## Architectures
 
-## Baseline: direct prompting
+1. **Direct prompting:** send the whole paper with each question.
+2. **RAG:** split the paper into overlapping chunks, embed them with `all-MiniLM-L6-v2`, and send only the 5 closest chunks.
+3. **Agentic:** RAG, and if the reply is "Not in the document", rewrite the search query and try again (up to 3 tries).
+4. **Agentic with verification:** as above, plus a second model call that checks the answer is supported and complete, and triggers another search if not.
 
-Model: `gemini-3.5-flash-lite`. One run over 30 questions, 4 of which the paper does not answer.
+In 3 and 4 the code runs a fixed loop. The model does not choose tools itself.
 
-| Measure | Result |
-|---|---|
-| Score | 30/30 |
-| Average time per question | 6.12 seconds |
-| Total tokens | 684,652 |
+## Results
 
-An answer passes when it contains the expected keywords. This is a simple check, not a full judgement of correctness. Since this setup passed every question, later architectures can be compared with it on time and tokens, or on a harder question set.
+Model: `gemini-3.5-flash-lite`. One run of each over 30 questions, 4 of which the paper does not answer.
+
+| Architecture | Score | Total tokens | Average time per question |
+|---|---|---|---|
+| Direct prompting | 30/30 | 684,652 | 6.12 s |
+| RAG | 24/30 | 38,244 | 6.60 s |
+| Agentic | 25/30 | 62,013 | 11.08 s |
+| Agentic with verification | 25/30 | 94,111 | 11.89 s |
+
+- RAG failed questions 4, 17, 18, 19, 21 and 22. Both agentic versions fixed 18 and failed the other five.
+- Verification used about 1.5 times the tokens of the agentic version without raising the score.
+- An answer passes when it contains the expected keywords. This is a simple check, not a full judgement of correctness.
+- Each architecture ran once, so a difference of one question is too small to rank them.
 
 ## Running it
 
@@ -28,7 +34,18 @@ Run these from the `Python Practices` folder, with the `GEMINI_API_KEY` environm
 1. `pip install -r ../requirements.txt`
 2. Download the [paper](https://raft.github.io/raft.pdf) and save it as `9_Raft.pdf`.
 3. `python 9_pdf_read.py` writes `9_raft.txt`.
-4. `python 12_direct_full.py` asks the questions and saves `12_results.json`. It skips questions already in that file, so delete it to start a fresh run.
-5. `python 13_score.py` prints the score.
 
-Files `1_` to `8_` are Python practice exercises done before the experiment. `10_direct_raft.py` and `11_score.py` are the first 5-question version.
+| Architecture | Ask the questions | Score |
+|---|---|---|
+| Direct prompting | `python 12_direct_full.py` | `python 13_score.py` |
+| RAG | `python 15_rag_full.py` | included in the same script |
+| Agentic | `python 17_agentic_full.py` | `python 18_agentic_score.py` |
+| Agentic with verification | `python 20_agentic_verify.py` | `python 21_verify_score.py` |
+
+Run `15_rag_full.py` before the agentic scripts, because it creates the chunk embeddings they load. Each script that asks questions skips those already in its results file, so delete that file to start a fresh run.
+
+`python ../Report/19_rank_check.py` shows where the chunk holding each answer ranked for the questions RAG failed. It makes no API calls.
+
+## Other files
+
+Files `1_` to `8_` are Python practice exercises done before the experiment. `10_direct_raft.py`, `11_score.py`, `14_RAG.py` and `16_agentic.py` are early small-scale versions.
