@@ -1,0 +1,212 @@
+[
+  {
+    "id": 4,
+    "model_answer": "They dropped the ranking system because it created subtle issues around availability and kept spawning new corner cases after multiple algorithm adjustments, whereas the randomized retry approach proved more obvious and understandable.",
+    "tool_calls": 2,
+    "seconds": 14.45,
+    "total_tokens": 4122
+  },
+  {
+    "id": 17,
+    "model_answer": "Not in the document.",
+    "tool_calls": 2,
+    "seconds": 14.03,
+    "total_tokens": 4269
+  },
+  {
+    "id": 19,
+    "model_answer": "Not in the document.",
+    "tool_calls": 2,
+    "seconds": 15.67,
+    "total_tokens": 4100
+  },
+  {
+    "id": 21,
+    "model_answer": "Removed servers disrupt a cluster because they do not receive heartbeats, causing them to time out, start new elections, and send `RequestVote` RPCs with new term numbers that force the current leader to revert to a follower state, whereas Raft prevents this by having servers disregard `RequestVote` RPCs received within the minimum election timeout of hearing from a current leader.",
+    "tool_calls": 3,
+    "seconds": 14.92,
+    "total_tokens": 7865
+  },
+  {
+    "id": 22,
+    "model_answer": "The first drawback is that Paxos is exceptionally difficult to understand, and the second problem is that it does not provide a good foundation for building practical implementations.",
+    "tool_calls": 1,
+    "seconds": 10.8,
+    "total_tokens": 1525
+  },
+  {
+    "id": 1,
+    "model_answer": "The Raft paper recommends using a conservative election timeout range such as 150\u2013300ms.",
+    "tool_calls": 1,
+    "seconds": 14.07,
+    "total_tokens": 1479
+  },
+  {
+    "id": 2,
+    "model_answer": "At any given time each server is in one of three states: leader, follower, or candidate.",
+    "tool_calls": 5,
+    "seconds": 29.45,
+    "total_tokens": 19769
+  },
+  {
+    "id": 3,
+    "model_answer": "With an election timeout of 12-24 ms, it takes only 35 ms on average to elect a leader.",
+    "tool_calls": 1,
+    "seconds": 14.68,
+    "total_tokens": 1544
+  },
+  {
+    "id": 5,
+    "model_answer": "A candidate wins an election if it receives votes from a majority of the servers in the full cluster for the same term, and a voter will grant its vote if its `votedFor` is null or candidateId, and the candidate's log is at least as up-to-date as the receiver's log.",
+    "tool_calls": 2,
+    "seconds": 16.57,
+    "total_tokens": 4418
+  },
+  {
+    "id": 6,
+    "model_answer": "A typical cluster of five servers can tolerate the failure of any two servers.",
+    "tool_calls": 1,
+    "seconds": 12.15,
+    "total_tokens": 1430
+  },
+  {
+    "id": 7,
+    "model_answer": "The basic consensus algorithm requires two types of RPCs: RequestVote RPCs, which are initiated by candidates during elections, and AppendEntries RPCs, which are initiated by leaders to replicate log entries and provide a heartbeat.",
+    "tool_calls": 1,
+    "seconds": 14.84,
+    "total_tokens": 1592
+  },
+  {
+    "id": 8,
+    "model_answer": "A Raft leader sends AppendEntries RPCs that carry no log entries as heartbeats.",
+    "tool_calls": 1,
+    "seconds": 8.67,
+    "total_tokens": 1453
+  },
+  {
+    "id": 9,
+    "model_answer": "A total of 43 participants took part in the user study.",
+    "tool_calls": 1,
+    "seconds": 14.08,
+    "total_tokens": 1745
+  },
+  {
+    "id": 10,
+    "model_answer": "The authors' Raft implementation contains roughly 2,000 lines of C++ code, not including tests, comments, or blank lines.",
+    "tool_calls": 1,
+    "seconds": 40.46,
+    "total_tokens": 1536
+  },
+  {
+    "id": 11,
+    "model_answer": "The formal specification of Raft was written using the TLA+ specification language.",
+    "tool_calls": 1,
+    "seconds": 12.39,
+    "total_tokens": 1677
+  },
+  {
+    "id": 12,
+    "model_answer": "In Raft, the transitional configuration used during cluster membership changes is called joint consensus.",
+    "tool_calls": 1,
+    "seconds": 7.83,
+    "total_tokens": 1527
+  },
+  {
+    "id": 13,
+    "model_answer": "Snapshotting is the simplest approach to compaction.",
+    "tool_calls": 1,
+    "seconds": 12.2,
+    "total_tokens": 1609
+  },
+  {
+    "id": 14,
+    "model_answer": "The Raft leader uses the InstallSnapshot RPC to send snapshots to followers that are too far behind.",
+    "tool_calls": 1,
+    "seconds": 10.0,
+    "total_tokens": 1468
+  },
+  {
+    "id": 15,
+    "model_answer": "Raft will be able to elect and maintain a steady leader as long as the system satisfies the timing requirement $\\text{broadcastTime} \\ll \\text{electionTimeout} \\ll \\text{MTBF}$.",
+    "tool_calls": 1,
+    "seconds": 10.56,
+    "total_tokens": 1507
+  },
+  {
+    "id": 16,
+    "model_answer": "Raft determines which of two logs is more up-to-date by comparing the index and term of the last entries in the logs, considering the log with the later term to be more up-to-date, or if the logs end with the same term, considering the longer log to be more up-to-date.",
+    "tool_calls": 1,
+    "seconds": 8.76,
+    "total_tokens": 1755
+  },
+  {
+    "id": 18,
+    "model_answer": "After a rejection, the leader decrements `nextIndex` and retries the AppendEntries RPC.",
+    "tool_calls": 1,
+    "seconds": 12.55,
+    "total_tokens": 1479
+  },
+  {
+    "id": 20,
+    "model_answer": "The solution is for clients to assign unique serial numbers to every command, and for the state machine to track the latest serial number processed for each client along with its associated response so that it can respond immediately without re-executing if a duplicate command is received.",
+    "tool_calls": 1,
+    "seconds": 10.8,
+    "total_tokens": 1508
+  },
+  {
+    "id": 23,
+    "model_answer": "The two techniques the Raft authors used to improve understandability are problem decomposition and simplifying the state space.",
+    "tool_calls": 2,
+    "seconds": 20.77,
+    "total_tokens": 4214
+  },
+  {
+    "id": 24,
+    "model_answer": "Out of a possible 60 points, the mean Raft score was 25.7 and the mean Paxos score was 20.8.",
+    "tool_calls": 1,
+    "seconds": 11.17,
+    "total_tokens": 1639
+  },
+  {
+    "id": 25,
+    "model_answer": "Raft makes split votes rare by choosing election timeouts randomly from a fixed interval (such as 150\u2013300 ms) to spread out servers, and adding just 5 ms of randomness helps significantly, resulting in a median downtime of 287 ms.",
+    "tool_calls": 1,
+    "seconds": 9.36,
+    "total_tokens": 1539
+  },
+  {
+    "id": 26,
+    "model_answer": "VR and ZooKeeper each define 10 different message types, while Raft has only 4 message types (two RPC requests and their responses).",
+    "tool_calls": 1,
+    "seconds": 9.88,
+    "total_tokens": 1570
+  },
+  {
+    "id": 27,
+    "model_answer": "Not in the document.",
+    "tool_calls": 3,
+    "seconds": 57.36,
+    "total_tokens": 8301
+  },
+  {
+    "id": 28,
+    "model_answer": "Not in the document.",
+    "tool_calls": 2,
+    "seconds": 16.67,
+    "total_tokens": 4776
+  },
+  {
+    "id": 29,
+    "model_answer": "Not in the document.",
+    "tool_calls": 3,
+    "seconds": 25.05,
+    "total_tokens": 7138
+  },
+  {
+    "id": 30,
+    "model_answer": "Not in the document.",
+    "tool_calls": 3,
+    "seconds": 27.2,
+    "total_tokens": 7874
+  }
+]

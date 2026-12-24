@@ -1,0 +1,16 @@
+[
+  {
+    "id": 17,
+    "type": "why",
+    "question": "Why can't a new Raft leader commit an entry from a previous term just because it is stored on a majority of servers? Answer in one sentence.",
+    "expected": "A future leader could still overwrite it",
+    "model_answer": "Not in the document."
+  },
+  {
+    "id": 19,
+    "type": "why",
+    "question": "Why does each Raft leader commit a no-op entry at the start of its term? Answer in one sentence.",
+    "expected": "To find out which entries are committed",
+    "model_answer": "Not in the document."
+  }
+]
