@@ -1,0 +1,38 @@
+[
+  {
+    "id": 4,
+    "model_answer": "Not in the document.",
+    "seconds": 5.05,
+    "total_tokens": 1234
+  },
+  {
+    "id": 17,
+    "model_answer": "Not in the document.",
+    "seconds": 10.86,
+    "total_tokens": 1239
+  },
+  {
+    "id": 18,
+    "model_answer": "To bring a follower\u2019s log into consistency with its own, the leader finds the latest log entry where the two logs agree, deletes any entries in the follower\u2019s log after that point, and sends the follower all of the leader\u2019s entries after that point.",
+    "seconds": 6.23,
+    "total_tokens": 1291
+  },
+  {
+    "id": 19,
+    "model_answer": "Not in the document.",
+    "seconds": 3.43,
+    "total_tokens": 1254
+  },
+  {
+    "id": 21,
+    "model_answer": "Not in the document.",
+    "seconds": 8.15,
+    "total_tokens": 1225
+  },
+  {
+    "id": 22,
+    "model_answer": "Not in the document.",
+    "seconds": 3.07,
+    "total_tokens": 1365
+  }
+]
