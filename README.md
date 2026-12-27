@@ -51,3 +51,5 @@ Run `15_rag_full.py` before the agentic scripts, because it creates the chunk em
 ## Other files
 
 Files `1_` to `8_` are Python practice exercises done before the experiment. `10_direct_raft.py`, `11_score.py`, `14_RAG.py` and `16_agentic.py` are early small-scale versions.
+
+`24_multi_tool.py` is a small separate exercise where the model chooses between two Python functions, `add` and `count_words`.
